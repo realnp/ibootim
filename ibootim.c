@@ -278,7 +278,7 @@ int ibootim_load_at_index(const char *path, ibootim **handle, unsigned int targe
 	}
 	
 	//decompress pixel data
-	void *pixelData = malloc(expectedUncompressedSize);
+	uint8_t *pixelData = malloc(expectedUncompressedSize);
 	actualUncompressedSize = lzss_decompress(pixelData,
 											 (unsigned int)expectedUncompressedSize,
 											 compressedData,
