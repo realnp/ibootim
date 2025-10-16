@@ -31,6 +31,12 @@
 #include <stdbool.h>
 #include <errno.h>
 
+/* EFTYPE is Apple-specific, so replace it with a value that's specified in
+   POSIX.1-2001 but unlikely to occur naturally in this program. */
+#ifndef EFTYPE
+#define EFTYPE EPROTO
+#endif
+
 typedef struct ibootim ibootim;
 
 typedef enum {
